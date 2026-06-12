@@ -40,14 +40,36 @@ pip install constellaration
 
 2. Install the required system dependencies
    1. **On Ubuntu**: `sudo apt-get update && sudo apt-get install -y libnetcdf-dev`
-   2. **On MAC-OS**: `brew install netcdf`
+   2. **On MAC-OS**: `brew install netcdf libomp ninja`
+     ```bash
+        export OpenMP_ROOT="/opt/homebrew/opt/libomp"
+        export LDFLAGS="-L/opt/homebrew/opt/libomp/lib"
+        export CPPFLAGS="-I/opt/homebrew/opt/libomp/include"
+        export CFLAGS="-Xpreprocessor -fopenmp"
+        export CXXFLAGS="-Xpreprocessor -fopenmp"
+      ```
 
 3. Install the required Python dependencies:
 
   ```bash
   pip install .
   ```
+If you encounter SSL/certificate verification errors during any Python package installation on macOS, first run:
 
+```bash
+# Replace <VERSION> with your installed Python version (e.g. 3.14, 3.12)
+open "/Applications/Python <VERSION>/Install Certificates.command"
+```
+
+If ```simsopt``` installation fails with a missing ```thirdparty/fmt``` (or similar CMake subdirectory) error, install it directly from the Git repository instead:
+
+```pip install git+https://github.com/hiddenSymmetries/simsopt.git```
+
+If ```orjson``` fails to build:
+```
+pip install orjson
+pip install git+https://github.com/akretz/iteration_utilities.git@python-3.14
+```
 ### Running with Docker
 
 If you prefer not to install system dependencies, you can use the provided Dockerfile to build a Docker image and run your scripts in a container.
